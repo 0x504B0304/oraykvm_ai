@@ -243,4 +243,3 @@ API 超时或限流只重试推理，遵循服务端等待指示；只接纳当�
 - [通信分析](COMMUNICATION_ANALYSIS.md) 第 262、296 行起；协议实现和离线测试代码来自工作区外部样本，未随本仓库提交；帧边界已在 [通信分析](COMMUNICATION_ANALYSIS.md) 和 `internal/mcu` 中保留。本次 `python -B -m unittest test_sunlogin_kvm_protocol -v` 通过 16 项，仅证明现有离线测试通过。
 - 1.4.0 反编译参考（外部样本，见 `docs/SOURCE_ARTIFACTS.md`）：343703 绝对鼠标、354215 编码读流、355893 串口、359890 单帧样例；不与 1.4.2 虚拟地址混用。
 - 官方接口参考：[Computer use](https://developers.openai.com/api/docs/guides/tools-computer-use/)、[API 数据控制](https://developers.openai.com/api/docs/guides/your-data/)。未上传实机桌面；本机测试已调用配置的真实模型，仅发送合成图，可能产生费用。
-
