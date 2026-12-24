@@ -1,0 +1,22 @@
+:root{color-scheme:dark;--edge:#30373f;--mint:#6de1be;--muted:#a3afbb;font:15px/1.55 system-ui,'Microsoft Yahei',sans-serif;background:#101418;color:#eef2f4}
+*{box-sizing:border-box}body{margin:auto;max-width:1660px;padding-inline:3%}header,.bar,.tools,.buttons,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{min-height:86px}header svg,header span,output{color:var(--mint)}header b{font-size:20px;letter-spacing:1px}small,footer,#stream{color:var(--muted);font-size:13px}header small{border-left:1px solid #47515b;padding-left:16px}#stop{margin-left:auto;background:#371e23;color:#ff999a;border-color:#7a393e}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,27%);gap:20px}section,aside,dialog{background:#1a2026;border:1px solid var(--edge);border-radius:16px;min-width:0}.bar,.tools,.composer{padding:17px 20px}.bar{border-bottom:1px solid var(--edge)}h2{font-size:16px;margin:0}.badge{font-size:12px;color:#ffcb82;background:#393123;padding:2px 9px;border-radius:5px}output{margin-left:auto;font-size:13px}.display,aside{display:flex;flex-direction:column}.screen{flex:1;display:grid;place-items:center;background:#090d10;padding:3%;min-height:250px}#viewport{position:relative;inline-size:100%;aspect-ratio:16/9}canvas{display:block;width:100%;height:100%}#overlay{position:absolute;inset:0;touch-action:none;cursor:crosshair}#stream{margin-right:auto;font:12px monospace}
+button,input,select,textarea{font:inherit;border-radius:8px;padding:9px 12px;background:#262e35;color:inherit;border:1px solid #3c464f;max-width:100%}button,select{cursor:pointer;font-size:14px}button:hover,button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}button.primary{background:var(--mint);color:#0c3027;font-weight:650}button:disabled{opacity:.5;cursor:default}textarea{display:block;inline-size:100%;resize:vertical;min-height:85px;background:#11171c}textarea:focus,button:focus-visible{outline:2px solid var(--mint)}.buttons,footer{justify-content:space-between;margin-block:13px}select{max-width:67%;font-size:13px}.composer{border-top:1px solid var(--edge)}.feed{padding-inline:20px;overflow:auto;flex:1 1 0;min-height:170px;overscroll-behavior:contain;overflow-wrap:anywhere}.feed p{background:#242d35;border-radius:4px 14px 14px;padding:13px;white-space:pre-wrap}.feed .user{margin-left:12%;background:#204b40;border-radius:14px 4px 14px 14px}.feed .error{color:#ffac99}dialog::backdrop{background:#070e14de}dialog h2{margin-bottom:20px}#pending{color:var(--mint)}[hidden]{display:none!important}
+@media(max-width:950px){main{grid-template-columns:1fr}.feed{flex-basis:200px}.screen{min-height:0}.tools,.bar{padding:12px;gap:7px}.tools button{flex:1;padding-inline:5px}#stream{width:100%}header small{display:none}header{min-height:68px}footer{font-size:12px}#stop{padding-inline:8px}}
+#review{border:none;min-width:0;overflow-wrap:anywhere}#review strong{color:var(--mint)}#still{display:block;max-height:27vh;max-width:100%;margin:12px auto;object-fit:contain}#question{white-space:pre-wrap;margin-block:8px;max-height:6em;overflow:auto}#recipient{display:block;color:#ffcb82}
+#encoding{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0 20px 16px}
+#encoding :is(button,select){min-height:48px;font-size:1rem}
+#quality{max-width:100%;min-width:0}
+#qualityNote{flex-basis:100%}
+#quality:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+#browserFields :is(label,small,input){display:block;margin-block-end:.4rem}
+#browserFields input{width:100%}
+#browserFields:not([hidden]) ~ textarea,#domain{font-size:max(1rem,16px);border-color:#788793}
+#chat :is(input,textarea)[aria-invalid=true]{border-color:#ffac99}
+#chat [role=alert]{color:#ffac99}
+#domain:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+#domain,#send,#stop{min-block-size:48px}
+#kvmControls{border:1px solid #303b44;border-radius:10px;padding:12px;margin-block:12px;background:#141a1f}
+#kvmControls .buttons{margin-block:6px;gap:7px}
+#kvmControls input{flex:1;min-width:12rem}
+#kvmControls [data-key]{min-height:42px;padding-inline:10px}

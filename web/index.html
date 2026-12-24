@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A2 / KVM 控制台</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head><body>
+<header><svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="2" y="4" width="28" height="21" rx="5"/><path d="M10 30h12M9 10l5 5-5 5m7-1h7"/></svg><b>A2 <span>/</span> KVM</b><small>浏览器控制台</small><button id="stop">■　紧急停止</button></header>
+<main>
+ <section class="display">
+ <div class="bar"><h2>画面监视器</h2><span class="badge">模拟信号</span><output id="state">连接中</output></div>
+ <div class="screen"><div id="viewport"><canvas width="960" height="540" aria-label="模拟键盘测试画面"></canvas><canvas width="960" height="540" id="overlay"></canvas></div></div>
+ <div class="tools"><span id="stream">等待视频</span><button id="manual" aria-pressed="false">暂停键鼠</button><button id="crop" aria-pressed="false">框选送模区</button><button id="reset">全画面</button></div>
+ <form id="encoding" hidden method="post" action="/api/quality" aria-label="硬件编码设置">
+  <label for="quality">画质</label><select name="quality" id="quality" aria-describedby="qualityNote"></select>
+  <button type="submit" id="applyQuality">应用</button>
+  <small id="qualityNote" role="status">切换会影响所有观看者并中断当前问答。</small>
+ </form>
+ </section>
+ <aside><div class="bar"><h2>视觉助手</h2><output id="status">已连接</output></div>
+ <div class="feed" id="feed" role="log"><p>画面已连接，可直接点击、输入文字或使用快捷键。视觉助手用于辅助操作。</p></div>
+ <div class="composer">
+ <section id="review" hidden aria-label="单帧发送预览">
+ <strong id="reviewTitle"></strong>
+ <img id="still" alt="本次将发送的画面">
+ <p id="question"></p>
+ <small id="recipient"></small>
+ <div class="buttons"><button id="discard">取消</button><button class="primary" id="upload" disabled>仅发送这一张</button></div>
+ </section>
+ <div id="pending" hidden><strong id="candidate"></strong><div class="buttons"><button id="cancel">取消</button><button class="primary" id="approve" aria-describedby="candidate">确认点击</button></div></div>
+ <section id="kvmControls" aria-label="键鼠控制">
+  <div class="buttons"><strong>键鼠控制</strong><button type="button" id="consoleStop">释放输入控制</button></div>
+  <form id="kvmText" class="buttons" aria-label="发送键盘文字"><input id="kvmTextInput" maxlength="120" placeholder="输入要发送到远程电脑的文字" autocomplete="off" spellcheck="false"><button class="primary" type="submit">发送文字</button></form>
+  <div class="buttons" aria-label="快捷键"><button type="button" data-key="wake">唤醒</button><button type="button" data-key="cmd_space">⌘ Space</button><button type="button" data-key="cmd_l">⌘ L</button><button type="button" data-key="cmd_t">⌘ T</button><button type="button" data-key="enter">Enter</button><button type="button" data-key="escape">Esc</button></div>
+ </section>
+ <form id="chat" method="post" action="/api/mac/start" aria-label="视觉助手任务">
+ <div id="browserFields" hidden>
+ <label for="domain">访问域名（可选）</label>
+ <small id="domainHint">留空只看图回答。填写英文域名则允许在新标签访问首页，不含协议或路径。</small>
+ <input id="domain" name="domain" type="text" inputmode="url" maxlength="40" autocapitalize="none" spellcheck="false" autocomplete="off" aria-describedby="domainHint" placeholder="example.org" disabled>
+ <small id="domainError" role="alert"></small>
+ <label for="task">任务（必填）</label>
+ </div>
+ <textarea id="task" name="goal" maxlength="400" aria-label="任务" placeholder="例如：点击数字 7" required></textarea>
+ <small id="taskError" role="alert"></small>
+ <label><input type="checkbox" id="multi"> 多步任务 · 最多 5 次点击</label>
+ <div class="buttons"><select id="mode" aria-label="模型模式"><option value="local">本地规则 · 练习</option></select><button type="submit" class="primary" id="send">发送 ↗</button></div></form>
+ <small id="notice">本地模式不上传图片</small></div></aside>
+</main>
+<footer><span id="stats">等待连接</span><span>单步审批 · 离开页面时暂停</span></footer>
+<dialog id="login"><form id="auth"><h2>设备配对</h2><input type="password" id="code" required autocomplete="off" aria-label="配对码"><button class="primary">连接设备</button><p id="problem" role="alert"></p></form></dialog>
+</body></html>

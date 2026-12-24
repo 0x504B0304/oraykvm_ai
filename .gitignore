@@ -1,0 +1,10 @@
+*.exe
+*.exe~
+*.test
+*-arm
+*.pem
+*.key
+__pycache__/
+*.h264
+*.log
+.env
